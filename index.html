@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeHaven | Finding a Place to Belong</title>
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- =========================================
+         HEADER & LOGO
+         ========================================= -->
+    <header>
+        <a href="#" class="logo-container">
+            <!-- TO ADD YOUR LOGO: Delete the div below and uncomment the img tag -->
+            <div class="logo-placeholder">LOGO</div>
+            <!-- <img src="images/logo.png" alt="Logo" class="logo-img"> -->
+            
+            <div class="logo-text">
+                <h1>HomeHaven</h1>
+                <span>Finding a Place to Belong</span>
+            </div>
+        </a>
+
+        <nav>
+            <ul>
+                <li><a href="#listings" onclick="quickFilter('all')">All Homes</a></li>
+                <li><a href="#listings" onclick="quickFilter('For Rent')">Rentals</a></li>
+                <li><a href="#listings" onclick="quickFilter('Rent-to-Own')">Rent-to-Own</a></li>
+                <li><a href="#listings" onclick="quickFilter('For Sale')">Buy a House</a></li>
+                <li><a href="#about">About Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- =========================================
+         HERO & INTERACTIVE FILTER BAR
+         ========================================= -->
+    <section class="hero">
+        <div class="hero-badge">Theme: Finding a Place to Belong</div>
+        <h2>Compare, Choose, and Feel at Home</h2>
+        <p>Whether you are looking for a cozy apartment, a flexible rent-to-own plan, or a permanent family house, organize your options by budget, accessibility, and comfort.</p>
+
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label for="filterType">Payment Option</label>
+                <select id="filterType" onchange="filterProperties()">
+                    <option value="all">All Options (Rent / Buy)</option>
+                    <option value="For Rent">For Rent</option>
+                    <option value="Rent-to-Own">Rent-to-Own</option>
+                    <option value="For Sale">For Sale (Buy)</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="filterCategory">Property Type</label>
+                <select id="filterCategory" onchange="filterProperties()">
+                    <option value="all">All Types</option>
+                    <option value="House">House</option>
+                    <option value="Apartment">Apartment</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="filterLocation">Location / City</label>
+                <input type="text" id="filterLocation" placeholder="e.g. Parañaque, Quezon City..." onkeyup="filterProperties()">
+            </div>
+
+            <div class="filter-group">
+                <label for="filterAmenity">Must-Have Feature</label>
+                <select id="filterAmenity" onchange="filterProperties()">
+                    <option value="all">Any Feature</option>
+                    <option value="Near Transit">Near Public Transit</option>
+                    <option value="Pet-Friendly">Pet-Friendly</option>
+                    <option value="Wheelchair Accessible">Wheelchair Accessible</option>
+                    <option value="24/7 Security">24/7 Security</option>
+                </select>
+            </div>
+
+            <button class="btn-reset" onclick="resetFilters()">Reset Filters</button>
+        </div>
+    </section>
+
+    <!-- =========================================
+         LISTINGS SECTION
+         ========================================= -->
+    <main class="container" id="listings">
+        <div class="section-header">
+            <h3>Available Living Spaces</h3>
+            <span class="results-count" id="resultsCount">Showing 6 properties</span>
+        </div>
+
+        <div class="property-grid" id="propertyGrid">
+            <!-- Cards are dynamically rendered by script.js -->
+        </div>
+    </main>
+
+    <!-- =========================================
+         FLOATING COMPARE BAR
+         ========================================= -->
+    <div class="compare-bar" id="compareBar">
+        <span id="compareCountText">0 properties selected to compare</span>
+        <button class="btn-compare-now" onclick="openCompareModal()">Compare Side-by-Side</button>
+    </div>
+
+    <!-- =========================================
+         MODAL: PROPERTY DETAILS & INQUIRY
+         ========================================= -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('detailModal')">&times;</button>
+            <div id="detailModalContent"></div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         MODAL: SIDE-BY-SIDE COMPARISON
+         ========================================= -->
+    <div class="modal-overlay" id="compareModal">
+        <div class="modal-box compare-modal-width">
+            <button class="modal-close" onclick="closeModal('compareModal')">&times;</button>
+            <h3>Side-by-Side Housing Comparison</h3>
+            <p class="modal-subtitle">Compare location, cost, accessibility, and amenities in one place.</p>
+            <div id="compareTableContainer"></div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         FOOTER
+         ========================================= -->
+    <footer id="about">
+        <div class="footer-grid">
+            <div>
+                <h4>About HomeHaven</h4>
+                <p>Designed to simplify housing decisions by organizing rentals, rent-to-own homes, and properties for sale with transparent cost, accessibility, and amenity comparisons.</p>
+            </div>
+            <div>
+                <h4>Housing Options</h4>
+                <ul class="footer-links">
+                    <li>Monthly Apartments & Studios</li>
+                    <li>Rent-to-Own Family Homes</li>
+                    <li>Ready-for-Occupancy Houses</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Project Team</h4>
+                <p>Created by: <strong>Domagco, Oyong, Rosales, and Salvador</strong></p>
+                <p class="footer-theme">Theme: Finding a place to belong</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 HomeHaven Housing Finder. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Link to external JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
